@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f0f0f">
+    <meta name="description" content="A beautiful task manager for your daily flow">
+    <title>Flow Tasks</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">Flow</h1>
+                <button class="menu-btn" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="date-display" id="currentDate"></div>
+        </header>
+
+        <!-- Progress Section -->
+        <section class="progress-section">
+            <div class="progress-ring">
+                <svg viewBox="0 0 100 100">
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#6366f1"/>
+                            <stop offset="100%" style="stop-color:#8b5cf6"/>
+                        </linearGradient>
+                    </defs>
+                    <circle class="progress-bg" cx="50" cy="50" r="42"/>
+                    <circle class="progress-fill" id="progressCircle" cx="50" cy="50" r="42"/>
+                </svg>
+                <div class="progress-text">
+                    <span class="progress-percent" id="progressPercent">0%</span>
+                    <span class="progress-label">Done</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <div class="input-wrapper">
+                <input type="text" id="taskInput" placeholder="What needs to be done?" autocomplete="off">
+                <button class="add-btn" id="addBtn" aria-label="Add task">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Done</button>
+        </div>
+
+        <!-- Task List -->
+        <ul class="task-list" id="taskList"></ul>
+
+        <!-- Empty State (Hidden by default, moved into list when shown) -->
+        <div class="empty-state" id="emptyState">
+            <p>No tasks yet</p>
+            <span>Add one to get started</span>
+        </div>
+
+        <!-- Bottom Sheet -->
+        <div class="bottom-sheet" id="bottomSheet">
+            <div class="sheet-handle"></div>
+            <div class="sheet-content">
+                <h3>Edit Task</h3>
+                <input type="text" id="editInput">
+                <div class="sheet-actions">
+                    <button class="btn-secondary" id="cancelEdit">Cancel</button>
+                    <button class="btn-primary" id="saveEdit">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overlay -->
+        <div class="overlay" id="overlay"></div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
